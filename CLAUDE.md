@@ -16,7 +16,7 @@
    - `box-shadow` 严禁将 `inset 0 0 0 <N>px` 实心环写在凹凸斜面层之前；带边框的 `::before` / `::after` 必须显式 `box-sizing: border-box`；
    - `20×20px` 紧凑图标钮的 `::before` 命中区基于 `18×18px` padding-box 外扩，必须写 `inset: -3px` 以达标 `24×24px` 最小热区；
    - 粘性窗口横纹标题栏滚动容器必须声明匹配的 `scroll-padding-top`。
-5. **Skill 同步生效**：修改 `skills/platinum-ui/` 后，除了通过 `npm run verify` 的文档/类名/命令一致性校验，在本机更新全局副本时执行 `npx skills add ./skills/platinum-ui -g -y`。
+5. **Skill 同步生效**：修改 `skills/platinum-ui/` 后，除了通过 `npm run verify` 的文档/类名/命令一致性校验，更新全局副本时不要在带 Agent 环境变量的会话中裸跑 `npx skills add`（会退化为 `copy` 模式覆盖客户端软链导致跨端版本分叉）；请使用本机带排他锁与环境净化的统一安装入口（如 `~/.local/bin/update-notify.sh --skills --install-local ./skills/platinum-ui`，无该脚本的环境则在干净宿主机 shell 中执行 `npx skills add ./skills/platinum-ui -g -y`）。
 6. **Git 规范**：使用 `pine2D <569091+pine2D@users.noreply.github.com>`，遵循英文 Conventional Commits，**禁止添加任何 AI 署名或 `Co-Authored-By`**。
 
 ## 常用命令
